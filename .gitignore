@@ -1,0 +1,6 @@
+.vscode
+*.lst
+*.sym
+build/*
+tiles/dist
+tiles/*.asm
