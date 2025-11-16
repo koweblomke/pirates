@@ -34,32 +34,34 @@ include "mapper.asm"
 
 TitleScreen:
 
-	; ld	a,1
-	; ld	(Seg_P6000_SW),a	; Load bank1 to segment1
-
     call ClearScreen				;Clear screen
 
-	; ld hl,TileSet		    ;Tiles
-	; ld bc,TileSetEnd-TileSet
-	; call CopyTilesToVdp		;Copy the tiles to the VDP
+	ld a,:TileSet
+    ld (Seg_P6000_SW),a
+	ld hl,TileSet		    ;Tiles
+	ld bc,TileSetEnd-TileSet
+	call CopyTilesToVdp		;Copy the tiles to the VDP
+
 	; ld hl, TileSetC
 	; ld de,0
 	; xor	a
 	; call depack_loop
 
-	; ld hl,TileMap1
-	; call TilePatternToScreen
-	ld a,:TileSetC
-    ld (Seg_P6000_SW),a
-    ; ld a,:img_title+1
-    ; ld (ROM_SelectPage3b),a
-    ld a,0
-    ld  hl,0
-    call SetVramWrite
-    ld hl,TileSetC	; address of compressed gfx
-    ld de,0		; address to load to in VRAM
-    xor a		; start decompressing new data
-    call depack_loop
+	; ld a,:TileSetC
+    ; ld (Seg_P6000_SW),a
+    ; ; ld a,:img_title+1
+    ; ; ld (ROM_SelectPage3b),a
+    ; ld a,0
+    ; ld  hl,0
+    ; call SetVramWrite
+    ; ld hl,TileSetC	; address of compressed gfx
+    ; ld de,0		; address to load to in VRAM
+    ; xor a		; start decompressing new data
+    ; call depack_loop
+
+
+	ld hl,TileMap1
+	call TilePatternToScreen
 
 Finished:
 	jr	Finished	; Jump to itself endlessly.
