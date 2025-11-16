@@ -1,6 +1,9 @@
-# Hello World MSX project
+# Pirates
 
-## sources
+My first MSX game project; Compiled with [sjasm](https://xl2s.tk/sjasmmanual.html) v0.42.
+Used [asesprite](https://www.aseprite.org/) for designing tiles
+
+## Links
 
 ### files
 
